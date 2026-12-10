@@ -5,6 +5,7 @@
 #include <string>
 #include <string_view>
 #include <system_error>
+#include <system_error>
 #include <vector>
 
 struct Pomiar {
@@ -77,7 +78,8 @@ int main() {
                 !parsuj_pomiar("Gdansk;3x", pomiar) &&
                 !parsuj_pomiar("Gdansk;999999999999999999999", pomiar) &&
                 !parsuj_pomiar("Gdansk;", pomiar) &&
-                !parsuj_pomiar("Gdansk; 3", pomiar),
+                !parsuj_pomiar("Gdansk; 3", pomiar) &&
+                !parsuj_pomiar("Gdansk;+3", pomiar),
             "odrzucenie nadmiarowych pol, spacji i blednych liczb");
     Pomiar bez_zmian{"Oslo", 42};
     sprawdz(!parsuj_pomiar("Oslo;x", bez_zmian) &&
@@ -94,6 +96,12 @@ int main() {
     sprawdz(raport.at("Warszawa").liczba == 2 && raport.at("Warszawa").suma == 8 &&
                 raport.at("Warszawa").minimum == -2 && raport.at("Warszawa").maksimum == 10,
             "niezalezne statystyki i wlasnosc kluczy mapy");
+    const auto raport_po_zniszczeniu_zrodla = [] {
+        std::vector<std::string> lokalne{"Krakow;-4"};
+        return agreguj_pomiary(lokalne);
+    }();
+    sprawdz(raport_po_zniszczeniu_zrodla.at("Krakow").minimum == -4,
+            "raport nie przechowuje wiszacych string_view");
     sprawdz(agreguj_pomiary({"bledne", ";", "Oslo;x"}).empty(),
             "pominiecie wszystkich niepoprawnych wierszy");
 

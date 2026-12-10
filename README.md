@@ -74,7 +74,7 @@ Wynik: 7/7
 Wiersze dziennika mają format `miasto;temperatura`, np. `Gdansk;-3`. Najpierw sparsuj wiersze jako widoki, następnie zbuduj raport per miasto.
 
 - **(a)** `podziel`: rozbij `std::string_view` na pola bez kopiowania. Zachowaj puste pola, także końcowe; pusty wiersz jest jednym pustym polem.
-- **(b)** `parsuj_pomiar`: zaakceptuj dokładnie dwa pola, niepustą nazwę miasta i całe pole temperatury poprawnie sparsowane przez `std::from_chars`. Odrzuć spacje, puste liczby, nadmiarowe znaki i przepełnienie.
+- **(b)** `parsuj_pomiar`: zaakceptuj dokładnie dwa pola, niepustą nazwę miasta i całe pole temperatury poprawnie sparsowane przez `std::from_chars`. Odrzuć spacje, puste liczby, nadmiarowe znaki i przepełnienie. Stosuj składnię `from_chars`: znak `-` jest dozwolony, ale początkowy `+` nie.
 - Przy błędzie zwróć `false` i pozostaw obiekt wynikowy bez zmian. `miasto` w udanym wyniku jest `string_view` i nie przejmuje własności znaków.
 - **(c)** `agreguj_pomiary`: przetwórz wektor wierszy, pomiń niepoprawne rekordy i zwróć `std::map<std::string, Statystyka>`. Dla każdego miasta policz liczbę rekordów, sumę temperatur, minimum i maksimum.
 - Pierwszy poprawny pomiar miasta inicjalizuje jego minimum i maksimum. Załóż, że suma pomiarów mieści się w `long long`.
@@ -92,8 +92,9 @@ Wiersze dziennika mają format `miasto;temperatura`, np. `Gdansk;-3`. Najpierw s
 [OK]   blad parsowania nie zmienia wyniku
 [OK]   agregacja liczby, sumy i ekstremow miasta
 [OK]   niezalezne statystyki wielu miast
+[OK]   raport nie przechowuje wiszacych string_view
 [OK]   pominiecie wszystkich niepoprawnych wierszy
-Wynik: 10/10
+Wynik: 11/11
 ```
 
 ## Zadanie 4 — Drużyna przed wyprawą do Mordoru
@@ -112,12 +113,13 @@ Przed wyruszeniem do Mordoru drużyna ocenia gotowość swoich członków w punk
 ```text
 [OK]   ranking druzyny wedlug punktow gotowosci
 [OK]   pierwsi gotowi wedrowcy z potoku i limitem
+[OK]   wynik rowny progowi jest zaliczany
 [OK]   limit zero i pusty wynik
 [OK]   drugi potok zachowuje kolejnosc druzyny
 [OK]   widok reverse bez sortowania kopii
 [OK]   count_if i granica progu gotowosci
 [OK]   puste zakresy dla potokow
-Wynik: 7/7
+Wynik: 8/8
 ```
 
 ## Zadanie 5 — Kalibracja droidów astromechanicznych

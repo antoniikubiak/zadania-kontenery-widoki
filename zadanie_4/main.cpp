@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <cstddef>
+#include <functional>
 #include <iostream>
 #include <ranges>
 #include <string>
@@ -69,6 +70,9 @@ int main() {
     const auto gotowi = najlepsi(druzyna, 3.0, 2);
     sprawdz(gotowi == std::vector<std::string>{"Aragorn", "Frodo"},
             "pierwsi gotowi wedrowcy z potoku i limitem");
+    sprawdz(najlepsi(druzyna, 3.0, 10) ==
+                std::vector<std::string>{"Aragorn", "Frodo", "Gandalf", "Legolas"},
+            "wynik rowny progowi jest zaliczany");
     sprawdz(najlepsi(druzyna, 3.0, 0).empty() && najlepsi({}, 3.0, 3).empty(),
             "limit zero i pusty wynik");
     sprawdz(ponizej_progu(druzyna, 3.0) == std::vector<std::string>{"Gimli", "Sam"},

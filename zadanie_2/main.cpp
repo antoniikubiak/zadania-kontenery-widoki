@@ -77,7 +77,8 @@ int main() {
     sprawdz(ma_prefiks("cpp20_ranges", "cpp") && !ma_prefiks("cpp20_ranges", "range") &&
                 ma_prefiks("tekst", ""),
             "sprawdzanie prefiksu, rowniez pustego");
-    sprawdz(ma_sufiks("droid.dat", ".dat") && !ma_sufiks("droid.dat", ".txt"),
+    sprawdz(ma_sufiks("droid.dat", ".dat") && !ma_sufiks("droid.dat", ".txt") &&
+                ma_sufiks(std::string_view{"file.txt.extra", 8}, ".txt"),
             "sprawdzanie sufiksu");
 
     const std::string tekst = "miasto=Gdansk";
